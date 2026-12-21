@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #181a1b;
+  --ink: #f3f3ed;
+  --accent: #ff8142;
+  --muted: #b2b6b5;
+  --line: #45494a;
+  --mono: 14px/1.35 Consolas, monospace;
+}
+body {font: 15px/1.4 Arial,sans-serif; background:var(--bg); color:var(--ink)}
+.wrap {width:min(1190px,92%); margin:auto}
+header .wrap {padding:22px 0; border-bottom:1px solid var(--line); letter-spacing:-.6px}
+.logo {background:var(--accent); width:15px; height:15px}
+nav, footer, input, select, .filter, .tag, .stock, .badge {font:var(--mono);letter-spacing:normal}
+nav a {padding:3px 0; border-bottom:2px solid transparent}
+nav a:hover, nav a[aria-current] {border-color:var(--accent)}
+main {padding:0 0 92px}
+footer {position:fixed; bottom:0; width:100%; text-align:center; padding:14px 5px;
+  background:var(--bg); border-top:1px solid var(--line);z-index:5}
+footer span {color:var(--accent); margin:0 10px}
+h1 {font-size:36px;font-weight:700;letter-spacing:-1.6px;line-height:1.1}
+.title {margin:30px 0}
+.title span, .tag, .card p {color:var(--muted); font-size:14px}
+input,select,.filter {border:1px solid var(--line); padding:10px 12px; min-width:0}
+input {background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23eee' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E") no-repeat 13px center / 17px; padding-left:42px}
+input::placeholder {color:var(--muted)}
+button, select {cursor:pointer}
+:focus-visible {outline:2px solid var(--accent); outline-offset:-2px}
+.filter:hover {border-color:var(--accent)}
+.filter[aria-pressed=true] {background:var(--ink);color:var(--bg)}
+.devices {gap:1px;padding:1px}
+.devices:empty {display:none}
+.card {background:var(--bg);outline:1px solid var(--line)}
+.card a {padding:18px}
+.tag span {color:var(--accent);margin-right:9px}
+.art {
+  display:grid;place-items:center;height:140px;margin:15px 0;
+  background-color:#1e2122;
+  background-image:linear-gradient(#ffffff08 1px, transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:18px 18px;
+}
+.art svg {height:100%;max-width:90%;width:245px;transition:transform .2s}
+.card a:hover svg {transform:translateY(-3px)}
+.card h2 {font-size:21px;letter-spacing:-.6px;font-weight:bold;line-height:1.2}
+.card p {margin:6px 0 16px}
+.stock {border-top:1px solid var(--line);padding-top:12px}
+.star {position:absolute;top:7px;right:9px;font:26px/38px "Segoe UI Symbol",sans-serif;width:40px;color:var(--muted)}
+.star[aria-pressed=true],.star:hover,.card a:hover h2,.badge[data-status="Выдано"], article a,article button {color:var(--accent)}
+.badge {color:#a5d69f}
+.badge:before {content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:2px}
+article {max-width:780px;margin:32px auto;display:grid;gap:16px;border:1px solid var(--line);padding:32px;overflow-wrap:anywhere}
+article a {font:var(--mono);border-top:1px solid var(--line);padding-top:16px}
+article .art {margin:0;height:160px}
+article p:not(.tag),article ul {color:#ced2d2}
+@media(min-width:1024px) and (max-height:900px) {
+  header .wrap {padding:13px 0}
+  .title {margin:16px 0}
+  .tools {margin-bottom:14px}
+  .card a {padding:12px 16px}
+  .star {top:2px}
+  .card .art {height:clamp(72px,calc(50vh - 286px),140px);margin:8px 0}
+  .card p {margin:4px 0 9px;line-height:1.25}
+  .stock {padding-top:7px}
+  article {margin:20px auto;gap:10px;padding:24px}
+  footer {padding:10px}
+}
+@media(max-width:767px) {
+  header .wrap {padding:13px 0}
+  h1 {font-size:28px}
+  .title {margin:18px 0}
+  .title span {display:none}
+  .tools {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+  input,.filter {grid-column:span 2}
+  select {padding:9px 3px;font-size:13px}
+  article {padding:17px}
+  .card .art {height:115px}
+  footer {padding:10px 4px;font-size:13px}
+  footer span {display:block;height:0;overflow:hidden}
+}
+
+
